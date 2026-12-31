@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { openCamera } from './camera';
 import { createTracker } from './faceTracker';
+import { createMaskShape } from './maskShape';
 import './style.css';
 
 const canvas = document.querySelector<HTMLCanvasElement>('#view')!;
@@ -17,9 +18,9 @@ const background = new THREE.VideoTexture(webcam);
 background.colorSpace = THREE.SRGBColorSpace;
 scene.background = background;
 
-// a wire box that follows your head
-const box = new THREE.Mesh(new THREE.BoxGeometry(15, 20, 15), new THREE.MeshNormalMaterial({ wireframe: true }));
-scene.add(box);
+// the mask, which follows your head
+const mask = new THREE.Mesh(createMaskShape(), new THREE.MeshNormalMaterial({ flatShading: true }));
+scene.add(mask);
 
 const detectFace = await createTracker();
 const pose = new THREE.Matrix4();
@@ -30,8 +31,8 @@ renderer.setAnimationLoop((time) => {
     if (webcam.currentTime !== lastFrame) {
         lastFrame = webcam.currentTime;
         const face = detectFace(webcam, time);
-        box.visible = face !== null;
-        if (face) pose.fromArray(face.pose).decompose(box.position, box.quaternion, box.scale);
+        mask.visible = face !== null;
+        if (face) pose.fromArray(face.pose).decompose(mask.position, mask.quaternion, mask.scale);
     }
     renderer.render(scene, camera);
 });
