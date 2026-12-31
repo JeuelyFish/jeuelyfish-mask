@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { openCamera } from './camera';
 import { createTracker } from './faceTracker';
 import { createMaskShape } from './maskShape';
+import { createFishVideo } from './fishVideo';
 import './style.css';
 
 const canvas = document.querySelector<HTMLCanvasElement>('#view')!;
@@ -19,7 +20,12 @@ background.colorSpace = THREE.SRGBColorSpace;
 scene.background = background;
 
 // the mask, which follows your head
-const mask = new THREE.Mesh(createMaskShape(), new THREE.MeshNormalMaterial({ flatShading: true }));
+// video by Fernando Maidana, free to use under the Pexels licence:
+// https://www.pexels.com/video/a-large-group-of-fish-swimming-in-the-ocean-26559203/
+const mask = new THREE.Mesh(
+    createMaskShape(),
+    new THREE.MeshBasicMaterial({ map: createFishVideo('silver-fish-school-teal-water.mp4') }),
+);
 scene.add(mask);
 
 const detectFace = await createTracker();
