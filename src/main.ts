@@ -3,6 +3,7 @@ import { openCamera } from './camera';
 import { createTracker } from './faceTracker';
 import { createMaskShape } from './maskShape';
 import { createFishVideo } from './fishVideo';
+import { createGlasses } from './glasses';
 import './style.css';
 
 const canvas = document.querySelector<HTMLCanvasElement>('#view')!;
@@ -27,6 +28,7 @@ const mask = new THREE.Mesh(
     new THREE.MeshBasicMaterial({ map: createFishVideo('silver-fish-school-teal-water.mp4') }),
 );
 scene.add(mask);
+mask.add(createGlasses());
 
 const detectFace = await createTracker();
 const pose = new THREE.Matrix4();
