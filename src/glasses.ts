@@ -9,7 +9,7 @@ export const createGlasses = (): THREE.Mesh => {
         new THREE.PlaneGeometry(14, 4.57),
         new THREE.MeshBasicMaterial({ map: picture, transparent: true }),
     );
-    glasses.position.set(0, 2.8, 5.7); // centred, at eye level, 3 mm in front of the mask
+    glasses.position.set(0, 2.3, 5.7); // centred, at eye level, 3 mm in front of the mask
     glasses.rotation.x = -0.12; // tilt back to match the mask
     return glasses;
 };
