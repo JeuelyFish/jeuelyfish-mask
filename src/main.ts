@@ -42,6 +42,7 @@ renderer.setAnimationLoop((time) => {
         lastFrame = webcam.currentTime;
         const face = detectFace(webcam, time);
         mask.visible = face !== null;
+        canvas.classList.toggle('blurred', face === null);
         if (face) pose.fromArray(face.pose).decompose(mask.position, mask.quaternion, mask.scale);
     }
     renderer.render(scene, camera);
