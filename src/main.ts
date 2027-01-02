@@ -33,17 +33,29 @@ mask.add(createGlasses());
 mask.add(createEars());
 
 const detectFace = await createTracker();
+const SMOOTHING = 0.7;
 const pose = new THREE.Matrix4();
+const position = new THREE.Vector3();
+const rotation = new THREE.Quaternion();
 let lastFrame = -1;
 
+// Find your face, and move the mask to it.
+const updateMask = (time: number) => {
+    // Only look when the webcam has a new picture.
+    if (webcam.currentTime === lastFrame) return;
+    lastFrame = webcam.currentTime;
+
+    const face = detectFace(webcam, time);
+    mask.visible = face !== null;
+    canvas.classList.toggle('blurred', face === null);
+    if (!face) return;
+
+    pose.fromArray(face.pose).decompose(position, rotation, mask.scale);
+    mask.position.lerp(position, SMOOTHING);
+    mask.quaternion.slerp(rotation, SMOOTHING);
+};
+
 renderer.setAnimationLoop((time) => {
-    // Only look for a face when the webcam has a new picture.
-    if (webcam.currentTime !== lastFrame) {
-        lastFrame = webcam.currentTime;
-        const face = detectFace(webcam, time);
-        mask.visible = face !== null;
-        canvas.classList.toggle('blurred', face === null);
-        if (face) pose.fromArray(face.pose).decompose(mask.position, mask.quaternion, mask.scale);
-    }
+    updateMask(time);
     renderer.render(scene, camera);
 });
