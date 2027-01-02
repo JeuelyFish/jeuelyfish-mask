@@ -4,6 +4,7 @@ import { createTracker } from './faceTracker';
 import { createMaskShape } from './maskShape';
 import { createFishVideo } from './fishVideo';
 import { createGlasses } from './glasses';
+import { createEars } from './ears';
 import './style.css';
 
 const canvas = document.querySelector<HTMLCanvasElement>('#view')!;
@@ -29,6 +30,7 @@ const mask = new THREE.Mesh(
 );
 scene.add(mask);
 mask.add(createGlasses());
+mask.add(createEars());
 
 const detectFace = await createTracker();
 const pose = new THREE.Matrix4();
